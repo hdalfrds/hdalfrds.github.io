@@ -1,888 +1,753 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>HHvibeproject</title>
-        <link
-            rel="icon"
-            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236c63ff'/><text y='72' x='50' text-anchor='middle' font-size='52' font-family='monospace' fill='white'>HH</text></svg>"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        />
-        <style>
-            * {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
-            html {
-                scroll-behavior: smooth;
-            }
 
-            body {
-                font-family: "Plus Jakarta Sans", sans-serif;
-                background: #080810;
-                color: #f0f0f0;
-                overflow-x: hidden;
-            }
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hh.build</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            /* Clean Sci-Fi Palette */
+            --bg-base: #07070a;
+            --glass-panel: rgba(255, 255, 255, 0.02);
+            --glass-hover: rgba(255, 255, 255, 0.05);
+            --border-faded: rgba(255, 255, 255, 0.06);
+            --border-bright: rgba(255, 255, 255, 0.2);
+            --text-primary: #f0f4f8;
+            --text-secondary: #8b9bb4;
+            --accent-cyan: #4cc9f0;
+            /* Soft icy blue/cyan */
 
-            a {
-                text-decoration: none;
-                color: inherit;
-            }
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-sys: 'Space Mono', monospace;
+        }
 
-            /* ── BLOBS ── */
-            .blob {
-                position: fixed;
-                border-radius: 50%;
-                filter: blur(90px);
-                opacity: 0.2;
-                pointer-events: none;
-                z-index: 0;
-                animation: blobFloat 14s ease-in-out infinite;
-            }
-            .blob1 {
-                width: 600px;
-                height: 600px;
-                background: #6c63ff;
-                top: -200px;
-                left: -150px;
-                animation-delay: 0s;
-            }
-            .blob2 {
-                width: 450px;
-                height: 450px;
-                background: #ff6584;
-                top: 50%;
-                right: -100px;
-                animation-delay: -5s;
-            }
-            .blob3 {
-                width: 400px;
-                height: 400px;
-                background: #43e97b;
-                bottom: -100px;
-                left: 20%;
-                animation-delay: -9s;
-            }
-            @keyframes blobFloat {
-                0%,
-                100% {
-                    transform: translate(0, 0) scale(1);
-                }
-                33% {
-                    transform: translate(30px, -40px) scale(1.06);
-                }
-                66% {
-                    transform: translate(-20px, 25px) scale(0.94);
-                }
-            }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-            /* ── GLASS ── */
-            .glass {
-                background: rgba(255, 255, 255, 0.04);
-                backdrop-filter: blur(24px);
-                -webkit-backdrop-filter: blur(24px);
-                border: 1px solid rgba(255, 255, 255, 0.08);
-            }
+        html {
+            scroll-behavior: smooth;
+        }
 
-            /* ── NAV ── */
-            nav {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 100;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 1.2rem 3rem;
-                background: rgba(8, 8, 16, 0.6);
-                backdrop-filter: blur(20px);
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            /* Very subtle tech grid */
+            background-image:
+                linear-gradient(var(--border-faded) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-faded) 1px, transparent 1px);
+            background-size: 60px 60px;
+            background-position: center top;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
 
-            .nav-logo {
-                font-size: 1rem;
-                font-weight: 800;
-                letter-spacing: -0.02em;
-            }
-            .nav-logo span {
-                color: #6c63ff;
-            }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
+        /* TYPOGRAPHY */
+        .sys-text {
+            font-family: var(--font-sys);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .accent {
+            color: var(--accent-cyan);
+        }
+
+        /* LAYOUT */
+        .wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 8rem 0 4rem;
+            border-bottom: 1px solid var(--border-faded);
+        }
+
+        /* NAVIGATION - Top Frosted Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(7, 7, 10, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-faded);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .sys-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sys-logo::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(76, 201, 240, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.4rem 1rem;
+            background: var(--glass-panel);
+            border: 1px solid var(--border-faded);
+            border-radius: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            width: max-content;
+        }
+
+        .blinking-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .hero-title strong {
+            font-weight: 600;
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 3.5rem;
+            font-weight: 300;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: var(--glass-panel);
+            border: 1px solid var(--border-faded);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-action::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-action:hover {
+            background: var(--glass-hover);
+            border-color: var(--border-bright);
+        }
+
+        .btn-action:hover::before {
+            left: 100%;
+        }
+
+        /* SECTION HEADERS */
+        .section-header {
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+        }
+
+        .section-num {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        /* DATA CARDS (Tutorials) */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .data-card {
+            background: var(--glass-panel);
+            border: 1px solid var(--border-faded);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            /* Subtly cut top right corner */
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+        }
+
+        .data-card::after {
+            /* Decorational cut accent */
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--border-faded);
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+            transition: background 0.4s ease;
+        }
+
+        .data-card:hover {
+            background: var(--glass-hover);
+            border-color: var(--border-bright);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .data-card:hover::after {
+            background: var(--accent-cyan);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-faded);
+        }
+
+        .card-status {
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 2rem;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag-lbl {
+            padding: 0.25rem 0.6rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-faded);
+            color: var(--text-secondary);
+        }
+
+        /* HOBBIES LIST */
+        .hobby-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .hobby-row {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--glass-panel);
+            border: 1px solid var(--border-faded);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .hobby-row::before {
+            content: '';
+            position: absolute;
+            left: -1px;
+            top: 10%;
+            height: 80%;
+            width: 2px;
+            background-color: transparent;
+            transition: background-color 0.3s;
+        }
+
+        .hobby-row:hover {
+            background: var(--glass-hover);
+            border-color: var(--border-bright);
+        }
+
+        .hobby-row:hover::before {
+            background-color: var(--accent-cyan);
+        }
+
+        .hobby-icon {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-right: 2rem;
+            width: 32px;
+            text-align: center;
+            transition: color 0.3s;
+        }
+
+        .hobby-row:hover .hobby-icon {
+            color: var(--text-primary);
+        }
+
+        .hobby-details {
+            flex-grow: 1;
+        }
+
+        .hobby-title {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+
+        .hobby-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .hobby-stat {
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            margin-left: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+
+        /* CONTACT SOCIAL CARDS */
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            width: 70px;
+            height: 70px;
+            background: var(--glass-panel);
+            border: 1px solid var(--border-faded);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 2.2rem;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            /* Techy slight curve */
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            background: var(--glass-hover);
+        }
+
+        .social-card.instagram:hover {
+            color: #E1306C;
+            border-color: #E1306C;
+            box-shadow: 0 10px 20px rgba(225, 48, 108, 0.2);
+        }
+
+        .social-card.saweria img {
+            width: 36px;
+            height: 36px;
+            filter: grayscale(100%) opacity(0.7);
+            transition: all 0.3s ease;
+        }
+
+        .social-card.saweria:hover {
+            border-color: #FA9E05;
+            box-shadow: 0 10px 20px rgba(250, 158, 5, 0.2);
+        }
+
+        .social-card.saweria:hover img {
+            filter: none;
+            opacity: 1;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 3rem 0;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-faded);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* UTILS & ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.in-view {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
             .nav-links {
-                display: flex;
-                gap: 2rem;
-                list-style: none;
-            }
-            .nav-links a {
-                font-family: "DM Mono", monospace;
-                font-size: 0.65rem;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.3);
-                transition: color 0.2s;
-            }
-            .nav-links a:hover {
-                color: #6c63ff;
-            }
-
-            /* ── HERO ── */
-            #hero {
-                position: relative;
-                z-index: 1;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                padding: 8rem 3rem 4rem;
-                max-width: 1100px;
-                margin: 0 auto;
-            }
-
-            .hero-left {
-                flex: 1;
-            }
-
-            .hero-tag {
-                font-family: "DM Mono", monospace;
-                font-size: 0.65rem;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.25);
-                margin-bottom: 1.5rem;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-                animation: fadeUp 0.7s 0.1s both;
-            }
-            .hero-tag::before {
-                content: "";
-                width: 30px;
-                height: 1px;
-                background: #6c63ff;
+                display: none;
             }
 
             .hero-title {
-                font-size: clamp(4rem, 9vw, 8rem);
-                font-weight: 800;
-                letter-spacing: -0.04em;
-                line-height: 0.92;
-                margin-bottom: 1.5rem;
-                animation: fadeUp 0.7s 0.2s both;
-            }
-            .hero-title .g1 {
-                background: linear-gradient(135deg, #fff 30%, #6c63ff);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-            .hero-title .g2 {
-                background: linear-gradient(135deg, #ff6584, #f5c842);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
+                font-size: 2.5rem;
             }
 
-            .hero-desc {
-                font-size: 1rem;
-                font-weight: 400;
-                color: rgba(255, 255, 255, 0.4);
-                line-height: 1.8;
-                max-width: 420px;
-                margin-bottom: 2.5rem;
-                animation: fadeUp 0.7s 0.3s both;
-            }
-
-            .hero-btns {
-                display: flex;
-                gap: 0.75rem;
-                animation: fadeUp 0.7s 0.4s both;
-            }
-
-            .btn-grad {
-                font-family: "DM Mono", monospace;
-                font-size: 0.65rem;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                background: linear-gradient(135deg, #6c63ff, #ff6584);
-                color: #fff;
-                padding: 0.8rem 1.8rem;
-                border-radius: 10px;
-                transition:
-                    opacity 0.2s,
-                    transform 0.2s;
-                display: inline-block;
-            }
-            .btn-grad:hover {
-                opacity: 0.8;
-                transform: translateY(-2px);
-            }
-
-            .btn-ghost {
-                font-family: "DM Mono", monospace;
-                font-size: 0.65rem;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                color: rgba(255, 255, 255, 0.5);
-                padding: 0.8rem 1.8rem;
-                border-radius: 10px;
-                transition: all 0.2s;
-                display: inline-block;
-            }
-            .btn-ghost:hover {
-                border-color: #6c63ff;
-                color: #6c63ff;
-            }
-
-            /* hero right — floating card */
-            .hero-right {
-                width: 320px;
-                flex-shrink: 0;
-                animation: fadeUp 0.7s 0.35s both;
-            }
-
-            .float-card {
-                border-radius: 20px;
-                padding: 1.6rem;
-                margin-bottom: 12px;
-                transition: transform 0.3s;
-            }
-            .float-card:hover {
-                transform: translateY(-4px);
-            }
-
-            .fc-status {
-                display: flex;
-                align-items: center;
-                gap: 0.6rem;
-                margin-bottom: 0.4rem;
-            }
-            .fc-dot {
-                width: 8px;
-                height: 8px;
-                background: #43e97b;
-                border-radius: 50%;
-                box-shadow: 0 0 10px #43e97b;
-                animation: glow 2s infinite;
-            }
-            @keyframes glow {
-                0%,
-                100% {
-                    box-shadow: 0 0 6px #43e97b;
-                }
-                50% {
-                    box-shadow: 0 0 18px #43e97b;
-                }
-            }
-            .fc-status-txt {
-                font-family: "DM Mono", monospace;
-                font-size: 0.62rem;
-                letter-spacing: 0.08em;
-                color: rgba(255, 255, 255, 0.3);
-                text-transform: uppercase;
-            }
-            .fc-big {
-                font-size: 1.1rem;
-                font-weight: 700;
-                letter-spacing: -0.02em;
-                color: #f0f0f0;
-            }
-
-            .fc-json {
-                font-family: "DM Mono", monospace;
-                font-size: 0.78rem;
-                line-height: 1.9;
-                color: rgba(255, 255, 255, 0.4);
-            }
-            .k {
-                color: rgba(255, 255, 255, 0.25);
-            }
-            .vf {
-                color: #ff6584;
-            }
-            .vt {
-                color: #43e97b;
-            }
-            .vs {
-                color: #6c63ff;
-            }
-
-            /* scroll indicator */
-            .scroll-ind {
-                position: absolute;
-                bottom: 2.5rem;
-                left: 3rem;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-                animation: fadeIn 1s 1.2s both;
-            }
-            .scroll-line {
-                width: 40px;
-                height: 1px;
-                background: rgba(255, 255, 255, 0.1);
-                overflow: hidden;
-                position: relative;
-            }
-            .scroll-line::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: -100%;
-                width: 100%;
-                height: 100%;
-                background: #6c63ff;
-                animation: scan 2s 1.5s infinite;
-            }
-            @keyframes scan {
-                to {
-                    left: 100%;
-                }
-            }
-            .scroll-txt {
-                font-family: "DM Mono", monospace;
-                font-size: 0.58rem;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.2);
-            }
-
-            /* ── DIVIDER ── */
-            .divider {
-                position: relative;
-                z-index: 1;
-                max-width: 1100px;
-                margin: 0 auto;
-                padding: 0 3rem;
-                border-top: 1px solid rgba(255, 255, 255, 0.05);
-            }
-
-            /* ── PROJECTS ── */
-            #projects {
-                position: relative;
-                z-index: 1;
-                max-width: 1100px;
-                margin: 0 auto;
-                padding: 6rem 3rem;
-            }
-
-            .section-eyebrow {
-                font-family: "DM Mono", monospace;
-                font-size: 0.62rem;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.2);
-                margin-bottom: 0.6rem;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-            }
-            .section-eyebrow::before {
-                content: "";
-                width: 20px;
-                height: 1px;
-                background: #ff6584;
-            }
-
-            .section-title {
-                font-size: clamp(2rem, 4vw, 3.5rem);
-                font-weight: 800;
-                letter-spacing: -0.04em;
-                line-height: 1;
-                margin-bottom: 3rem;
-                background: linear-gradient(
-                    135deg,
-                    #fff,
-                    rgba(255, 255, 255, 0.4)
-                );
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-
-            /* project rows — horizontal cards */
-            .project-rows {
-                display: flex;
+            .section-header {
                 flex-direction: column;
-                gap: 1px;
+                gap: 0.5rem;
             }
 
-            .proj-row {
-                display: flex;
-                align-items: center;
-                gap: 2rem;
-                padding: 2rem 2rem;
-                border-radius: 16px;
-                transition: all 0.25s;
-                border: 1px solid transparent;
-                cursor: default;
-            }
-            .proj-row:hover {
-                background: rgba(255, 255, 255, 0.03);
-                border-color: rgba(255, 255, 255, 0.06);
-                backdrop-filter: blur(20px);
-            }
-            .proj-row:hover .proj-row-num {
-                color: #6c63ff;
-            }
-
-            .proj-row-num {
-                font-family: "DM Mono", monospace;
-                font-size: 0.75rem;
-                color: rgba(255, 255, 255, 0.1);
-                width: 28px;
-                flex-shrink: 0;
-                transition: color 0.25s;
-            }
-
-            .proj-row-body {
-                flex: 1;
-            }
-            .proj-row-name {
-                font-size: 1.5rem;
-                font-weight: 700;
-                letter-spacing: -0.03em;
-                color: #f0f0f0;
-                margin-bottom: 0.3rem;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-            }
-            .proj-row-desc {
-                font-size: 0.83rem;
-                color: rgba(255, 255, 255, 0.3);
-                font-weight: 400;
-                line-height: 1.6;
-            }
-
-            .proj-row-tags {
-                display: flex;
-                gap: 0.4rem;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-                width: 200px;
-                flex-shrink: 0;
-            }
-            .proj-tag {
-                font-family: "DM Mono", monospace;
-                font-size: 0.58rem;
-                letter-spacing: 0.04em;
-                background: rgba(108, 99, 255, 0.1);
-                border: 1px solid rgba(108, 99, 255, 0.2);
-                color: rgba(255, 255, 255, 0.35);
-                padding: 0.2rem 0.6rem;
-                border-radius: 6px;
-            }
-
-            .wip-pill {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.35rem;
-                font-family: "DM Mono", monospace;
-                font-size: 0.55rem;
-                letter-spacing: 0.06em;
-                text-transform: uppercase;
-                color: #f5c842;
-                background: rgba(245, 200, 66, 0.1);
-                border: 1px solid rgba(245, 200, 66, 0.2);
-                padding: 0.18rem 0.55rem;
-                border-radius: 6px;
-            }
-            .wip-pill::before {
-                content: "";
-                width: 5px;
-                height: 5px;
-                background: #f5c842;
-                border-radius: 50%;
-                animation: glow2 1.5s infinite;
-            }
-            @keyframes glow2 {
-                0%,
-                100% {
-                    opacity: 1;
-                }
-                50% {
-                    opacity: 0.3;
-                }
-            }
-
-            /* ── CONTACT ── */
-            #contact {
-                position: relative;
-                z-index: 1;
-                max-width: 1100px;
-                margin: 0 auto;
-                padding: 2rem 3rem 8rem;
-            }
-
-            .contact-wrap {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 3rem;
-                flex-wrap: wrap;
-            }
-
-            .contact-left {
-            }
-            .contact-tagline {
-                font-size: clamp(1.8rem, 3.5vw, 3rem);
-                font-weight: 800;
-                letter-spacing: -0.03em;
-                line-height: 1.1;
-                margin-bottom: 0.5rem;
-                background: linear-gradient(
-                    135deg,
-                    #fff,
-                    rgba(255, 255, 255, 0.4)
-                );
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-            .contact-sub {
-                font-family: "DM Mono", monospace;
-                font-size: 0.65rem;
-                letter-spacing: 0.08em;
-                color: rgba(255, 255, 255, 0.2);
-            }
-
-            .contact-icons {
-                display: flex;
+            .hobby-row {
+                flex-direction: column;
+                align-items: flex-start;
                 gap: 1rem;
-                align-items: center;
             }
 
-            .soc {
-                width: 56px;
-                height: 56px;
-                border-radius: 14px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 1.4rem;
-                transition:
-                    transform 0.25s,
-                    box-shadow 0.25s;
-                position: relative;
-                color: #fff;
-            }
-            .soc:hover {
-                transform: translateY(-4px) scale(1.08);
-            }
-            .soc .tip {
-                position: absolute;
-                bottom: -1.6rem;
-                left: 50%;
-                transform: translateX(-50%);
-                font-family: "DM Mono", monospace;
-                font-size: 0.55rem;
-                letter-spacing: 0.06em;
-                color: rgba(255, 255, 255, 0.3);
-                white-space: nowrap;
-                opacity: 0;
-                transition: opacity 0.2s;
-            }
-            .soc:hover .tip {
-                opacity: 1;
-            }
-            .soc-ig {
-                background: radial-gradient(
-                    circle at 30% 107%,
-                    rgba(253, 244, 151, 0.9) 0%,
-                    rgba(253, 89, 73, 0.9) 45%,
-                    rgba(214, 36, 159, 0.9) 60%,
-                    rgba(40, 90, 235, 0.9) 90%
-                );
-            }
-            .soc-saw {
-                background: #ffb800;
+            .hobby-icon {
+                margin-right: 0;
             }
 
-            /* ── FOOTER ── */
-            footer {
-                position: relative;
-                z-index: 1;
-                max-width: 1100px;
-                margin: 0 auto;
-                padding: 1.5rem 3rem 3rem;
-                border-top: 1px solid rgba(255, 255, 255, 0.05);
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
+            .hobby-stat {
+                margin-left: 0;
+                align-items: flex-start;
+                margin-top: 1rem;
             }
-            .foot-logo {
-                font-size: 0.85rem;
-                font-weight: 800;
-                letter-spacing: -0.02em;
-                color: rgba(255, 255, 255, 0.2);
-            }
-            .foot-logo span {
-                color: #6c63ff;
-            }
-            .foot-txt {
-                font-family: "DM Mono", monospace;
-                font-size: 0.58rem;
-                letter-spacing: 0.06em;
-                color: rgba(255, 255, 255, 0.15);
-            }
+        }
+    </style>
+</head>
 
-            /* ── ANIMATIONS ── */
-            @keyframes fadeUp {
-                from {
-                    opacity: 0;
-                    transform: translateY(16px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-            @keyframes fadeIn {
-                from {
-                    opacity: 0;
-                }
-                to {
-                    opacity: 1;
-                }
-            }
-            .reveal {
-                opacity: 0;
-                transform: translateY(16px);
-                transition:
-                    opacity 0.65s ease,
-                    transform 0.65s ease;
-            }
-            .reveal.in {
-                opacity: 1;
-                transform: none;
-            }
+<body>
 
-            /* ── RESPONSIVE ── */
-            @media (max-width: 800px) {
-                nav {
-                    padding: 1rem 1.5rem;
-                }
-                .nav-links {
-                    display: none;
-                }
-                #hero {
-                    flex-direction: column;
-                    padding: 6rem 1.5rem 3rem;
-                    gap: 2rem;
-                }
-                .hero-right {
-                    width: 100%;
-                }
-                #projects,
-                #contact {
-                    padding: 4rem 1.5rem;
-                }
-                .proj-row {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 1rem;
-                }
-                .proj-row-tags {
-                    width: 100%;
-                    justify-content: flex-start;
-                }
-                .contact-wrap {
-                    flex-direction: column;
-                }
-                footer {
-                    padding: 1.5rem;
-                    flex-direction: column;
-                    gap: 0.5rem;
-                }
-                .scroll-ind {
-                    display: none;
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <div class="blob blob1"></div>
-        <div class="blob blob2"></div>
-        <div class="blob blob3"></div>
-
-        <!-- NAV -->
-        <nav>
-            <div class="nav-logo">HH<span>vibe</span>project</div>
-            <ul class="nav-links">
-                <li><a href="#projects">projects</a></li>
-                <li><a href="#contact">contact</a></li>
+    <!-- TOP NAVIGATION -->
+    <nav>
+        <div class="wrapper nav-container">
+            <a href="#" class="sys-logo sys-text">hh.build</a>
+            <ul class="nav-links sys-text">
+                <li><a href="#tutorial">TUTORIAL</a></li>
+                <li><a href="#hobby">HOBI</a></li>
+                <li><a href="#comm">KONTAK</a></li>
             </ul>
-        </nav>
+        </div>
+    </nav>
 
+    <div class="wrapper">
         <!-- HERO -->
-        <section id="hero">
-            <div class="hero-left">
-                <div class="hero-tag">proyek-proyek iseng dari HH</div>
-                <h1 class="hero-title">
-                    <span class="g1">HHvibe</span><br />
-                    <span class="g2">project</span>
-                </h1>
-                <p class="hero-desc">
-                    Gak bisa coding, tapi suka bikin aplikasi. Entah gimana
-                    caranya, somehow jalan. Semua masih WIP — tapi ya namanya
-                    juga hobi.
-                </p>
-                <div class="hero-btns">
-                    <a href="#projects" class="btn-grad">Lihat Proyek</a>
-                    <a href="#contact" class="btn-ghost">Kontak</a>
-                </div>
+        <section class="hero fade-up">
+            <div class="hero-status sys-text">
+                <div class="blinking-dot"></div>
+                SYSTEM READY
             </div>
 
-            <div class="hero-right">
-                <div class="float-card glass">
-                    <div class="fc-status">
-                        <div class="fc-dot"></div>
-                        <div class="fc-status-txt">currently active</div>
-                    </div>
-                    <div class="fc-big">
-                        Building stuff,<br />sambil belajar.
-                    </div>
-                </div>
-                <div class="float-card glass">
-                    <div class="fc-json">
-                        {<br />
-                        &nbsp;&nbsp;<span class="k">"bisa_coding"</span>:
-                        <span class="vf">false</span>,<br />
-                        &nbsp;&nbsp;<span class="k">"bikin_apps"</span>:
-                        <span class="vt">true</span>,<br />
-                        &nbsp;&nbsp;<span class="k">"status"</span>:
-                        <span class="vs">"iseng"</span><br />
-                        }
-                    </div>
-                </div>
-            </div>
+            <h1 class="hero-title">
+                hh.build
+                <strong>Iseng & Bikin.</strong>
+            </h1>
 
-            <div class="scroll-ind">
-                <div class="scroll-line"></div>
-                <span class="scroll-txt">scroll</span>
+            <p class="hero-desc">
+                Nonton tutorial, cobain ide, error, coba lagi. Sambil ngurusin turnamen esport dan pelan-pelan wujudin
+                beberapa ide jadi web app beneran.
+            </p>
+
+            <div>
+                <a href="#tutorial" class="btn-action sys-text">
+                    [ LIHAT ISINYA ] <i class="fa-solid fa-arrow-down"></i>
+                </a>
             </div>
         </section>
 
-        <!-- PROJECTS -->
-        <section id="projects">
-            <div class="section-eyebrow reveal">01 — projects</div>
-            <h2 class="section-title reveal">Yang lagi dikerjain.</h2>
+        <!-- TUTORIAL MODULES / FORMERLY PROJECT LIST -->
+        <section id="tutorial" class="fade-up">
+            <div class="section-header">
+                <span class="section-num sys-text">01.</span>
+                <h2 class="section-title">Proyek & Tutorial</h2>
+            </div>
 
-            <div class="project-rows">
-                <div class="proj-row reveal">
-                    <div class="proj-row-num">01</div>
-                    <div class="proj-row-body">
-                        <div class="proj-row-name">
-                            KasirKu
-                            <span class="wip-pill">in progress</span>
-                        </div>
-                        <p class="proj-row-desc">
-                            Aplikasi kasir buat usaha kecil. Bisa cetak struk,
-                            hitung diskon, catat transaksi. Lumayan lah.
-                        </p>
+            <div class="data-grid">
+                <!-- Mod 1 -->
+                <div class="data-card">
+                    <div class="card-meta sys-text">
+                        <span class="card-id">ID: 10A</span>
+                        <span class="card-status accent">
+                            <i class="fa-solid fa-check"></i> READY
+                        </span>
                     </div>
-                    <div class="proj-row-tags">
-                        <span class="proj-tag">HTML</span>
-                        <span class="proj-tag">JS</span>
-                        <span class="proj-tag">localStorage</span>
+                    <h3 class="card-title">Bikin Web KasirKu</h3>
+                    <p class="card-desc">Cerita dikit gimana gue nyoba bikin purwarupa aplikasi kasir buat UMKM pake
+                        Vanilla JS murni. Belajar nyimpen data puyeng di LocalStorage. Lumayan seru!</p>
+                    <div class="card-tags sys-text">
+                        <span class="tag-lbl">HTML5</span>
+                        <span class="tag-lbl">VANILLA JS</span>
                     </div>
                 </div>
 
-                <div class="proj-row reveal">
-                    <div class="proj-row-num">02</div>
-                    <div class="proj-row-body">
-                        <div class="proj-row-name">
-                            Kickoff Manager
-                            <span class="wip-pill">in progress</span>
-                        </div>
-                        <p class="proj-row-desc">
-                            Buat ngatur kickoff project sama tim biar gak
-                            berantakan. Masih eksperimen, tapi idenya seru.
-                        </p>
+                <!-- Mod 2 -->
+                <div class="data-card">
+                    <div class="card-meta sys-text">
+                        <span class="card-id">ID: 10B</span>
+                        <span class="card-status">
+                            <i class="fa-regular fa-clock"></i> ON PROGRESS
+                        </span>
                     </div>
-                    <div class="proj-row-tags">
-                        <span class="proj-tag">React</span>
-                        <span class="proj-tag">Node.js</span>
-                        <span class="proj-tag">PostgreSQL</span>
+                    <h3 class="card-title">Kickoff Manager</h3>
+                    <p class="card-desc">Konsep iseng bikin alat buat ngatur tim project biar ga pada bingung pas awal
+                        mulai. Nyobain ngeracik pake React buat depan dan Node.js buat belakangnya.</p>
+                    <div class="card-tags sys-text">
+                        <span class="tag-lbl">REACT</span>
+                        <span class="tag-lbl">NODE.JS</span>
+                    </div>
+                </div>
+
+                <!-- Mod 3 -->
+                <div class="data-card">
+                    <div class="card-meta sys-text">
+                        <span class="card-id">ID: 21C</span>
+                        <span class="card-status" style="color:var(--text-secondary);">
+                            <i class="fa-solid fa-lock"></i> PENDING
+                        </span>
+                    </div>
+                    <h3 class="card-title">Ngulik UI Sci-Fi</h3>
+                    <p class="card-desc">Nyobain bikin UI ala-ala film hacker atau dasbor pesawat alien pakai
+                        Glassmorphism. Sengaja dicoba biar ga terlalu blink-blink neonnya.</p>
+                    <div class="card-tags sys-text">
+                        <span class="tag-lbl">CSS GRID</span>
+                        <span class="tag-lbl">DESIGN</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT -->
-        <section id="contact">
-            <div class="contact-wrap reveal">
-                <div class="contact-left">
-                    <div class="contact-tagline">Di sini<br />temukan aku.</div>
-                    <div class="contact-sub">
-                        // hover icon buat liat nama platform
+        <!-- HOBBIES & INTERESTS -->
+        <section id="hobby" class="fade-up">
+            <div class="section-header">
+                <span class="section-num sys-text">02.</span>
+                <h2 class="section-title">Lagi Sibuk Apa?</h2>
+            </div>
+
+            <div class="hobby-list">
+                <div class="hobby-row">
+                    <i class="fa-brands fa-youtube hobby-icon"></i>
+                    <div class="hobby-details">
+                        <h3 class="hobby-title">Nonton Tutorial YouTube</h3>
+                        <p class="hobby-desc">Cara belajar paling nyaman — nonton orang lain coding, nyoba sendiri,
+                            error, nonton lagi. Begitu terus.</p>
+                    </div>
+                    <div class="hobby-stat sys-text">
+                        <span>MODE: BELAJAR</span>
+                        <span style="color: var(--text-secondary);">STATUS: RUTIN</span>
                     </div>
                 </div>
-                <div class="contact-icons">
-                    <a
-                        href="https://www.instagram.com/hdalfrdaus?igsh=MWJhMnVyb2ppYTN5OA=="
-                        target="_blank"
-                        class="soc soc-ig"
-                    >
-                        <i class="fab fa-instagram"></i>
-                        <span class="tip">instagram</span>
-                    </a>
-                    <a
-                        href="https://saweria.co/alfrhdhyt"
-                        target="_blank"
-                        class="soc soc-saw"
-                    >
-                        <img
-                            src="data:image/png;base64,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"
-                            width="28"
-                            height="28"
-                            style="object-fit: contain"
-                        />
-                        <span class="tip">saweria</span>
-                    </a>
+
+                <div class="hobby-row">
+                    <i class="fa-solid fa-robot hobby-icon"></i>
+                    <div class="hobby-details">
+                        <h3 class="hobby-title">Cobain Ide dengan AI</h3>
+                        <p class="hobby-desc">Punya ide, gak bisa coding, tapi ada AI. Hasilnya? Kadang jalan, kadang
+                            error aneh. Tapi lumayan seru prosesnya.</p>
+                    </div>
+                    <div class="hobby-stat sys-text">
+                        <span>TOOLS: AI</span>
+                        <span style="color: var(--text-secondary);">STATUS: SERING BANGET</span>
+                    </div>
+                </div>
+
+                <div class="hobby-row">
+                    <i class="fa-solid fa-gamepad hobby-icon"></i>
+                    <div class="hobby-details">
+                        <h3 class="hobby-title">Ngurusin Turnamen Esport</h3>
+                        <p class="hobby-desc">Ngatur bracket, koordinasi tim, pastiin semua berjalan lancar. Lebih seru
+                            dari yang keliatan.</p>
+                    </div>
+                    <div class="hobby-stat sys-text">
+                        <span>ROLE: ORGANIZER</span>
+                        <span style="color: var(--text-secondary);">STATUS: AKTIF</span>
+                    </div>
+                </div>
+
+                <div class="hobby-row">
+                    <i class="fa-solid fa-globe hobby-icon"></i>
+                    <div class="hobby-details">
+                        <h3 class="hobby-title">Implementasi Ide Web App</h3>
+                        <p class="hobby-desc">Lagi eksperimen beberapa ide jadi web app beneran. Masih WIP semua, tapi
+                            progresnya nyata — dikit-dikit.</p>
+                    </div>
+                    <div class="hobby-stat sys-text">
+                        <span>PRIORITY: TINGGI</span>
+                        <span style="color: var(--text-secondary);">STATUS: ON GOING</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- FOOTER -->
-        <footer>
-            <div class="foot-logo">HH<span>vibe</span>project</div>
-            <div class="foot-txt">
-                © 2026 — dibuat seadanya tapi sepenuh hati
+        <!-- COMMUNICATIONS -->
+        <section id="comm" class="fade-up" style="border-bottom: none;">
+            <div class="section-header">
+                <span class="section-num sys-text">03.</span>
+                <h2 class="section-title">Temuin Gue Di Sini</h2>
             </div>
-        </footer>
 
-        <script>
-            const obs = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((e, i) => {
-                        if (e.isIntersecting) {
-                            setTimeout(
-                                () => e.target.classList.add("in"),
-                                i * 80,
-                            );
-                            obs.unobserve(e.target);
-                        }
-                    });
-                },
-                { threshold: 0.1 },
-            );
-            document
-                .querySelectorAll(".reveal")
-                .forEach((el) => obs.observe(el));
-        </script>
-    </body>
+            <div class="social-links">
+                <a href="https://www.instagram.com/hdalfrdaus?igsh=MWJhMnVyb2ppYTN5OA==" target="_blank"
+                    class="social-card instagram" title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://saweria.co/alfrhdhyt" target="_blank" class="social-card saweria" title="Saweria">
+                    <!-- Saweria Icon simplified with base64 -->
+                    <img src="data:image/png;base64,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"
+                        alt="Saweria" />
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER START -->
+    <footer>
+        <div class="wrapper footer-content sys-text">
+            <div>© 2026 hh.build</div>
+            <div style="color:var(--text-secondary);">dibuat seadanya tapi sepenuh hati.</div>
+        </div>
+    </footer>
+
+    <!-- INTERSECTION OBSERVER FOR SCROLL ANIMATIONS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        // Optional: unobserve after animating once
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15, // 15% elemen terlihat maka jalankan animasi
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.fade-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
 </html>
